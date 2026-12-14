@@ -1,6 +1,6 @@
 # Worked example: a brief with quotes that have to be real
 
-This is a small, complete run of the agent-swarm skill, done by hand. One agent session played the boss, the worker and the checker in separate passes (the skill's degraded mode). The checker started from the source files every time and never trusted what the worker said about its own work. The whole run is here: the standard, the ledger, the spec, both checker verdicts and the dispute.
+This is a small, complete run of the multi-agent-verification skill, done by hand. One agent session played the boss, the worker and the checker in separate passes (the skill's degraded mode). The checker started from the source files every time and never trusted what the worker said about its own work. The whole run is here: the standard, the ledger, the spec, both checker verdicts and the dispute.
 
 ## The job
 
@@ -27,6 +27,6 @@ grep -F -c -- "JSON (JavaScript Object Notation) <https://json.org> is a subset 
 grep -F -c -- "the format is not formally defined by a stable specification" sources/csv-module-doc.txt
 ```
 
-The full list is in the spec. Your Python version may print slightly different docstrings, which is why the sources are saved here.
+The full list is in the spec. Your Python version may print slightly different docstrings, which is why the sources are saved here. The rest of this repository does not run Python, and the skill does not require a Python version. 3.13.5 is only the interpreter that printed these excerpts.
 
 The sources are short excerpts printed by the Python interpreter, which is distributed under the Python Software Foundation License.

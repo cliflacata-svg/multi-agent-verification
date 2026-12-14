@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+  <title>Multi-Agent Verification</title>
+  <rect width="128" height="128" rx="28" fill="#1A3C34"/>
+  <path d="M22 64 L50 92 L104 34" fill="none" stroke="#8FB8AA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 76 L62 104 L116 46" fill="none" stroke="#F4EFE6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -9,6 +9,7 @@
   "homepage": "https://github.com/cliflacata-svg/multi-agent-verification",
   "repository": "https://github.com/cliflacata-svg/multi-agent-verification",
   "license": "MIT",
+  "icon": "./assets/icon.png",
   "keywords": [
     "multi-agent",
     "verification",

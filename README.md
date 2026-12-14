@@ -34,12 +34,13 @@ If a check design would not catch all four, it has a hole.
 ## What is in here
 
 ```
-skills/agent-swarm/
+skills/multi-agent-verification/
   SKILL.md                 the runbook: roles, routing, six phases
   references/templates.md  ledger schema and verbatim spawn prompts
 examples/worked-example/   a complete run, start to finish, with real checker verdicts
 .claude-plugin/            Claude Code plugin and marketplace manifests
 .cursor-plugin/            Cursor plugin manifest
+assets/icon.svg            original icon, with a PNG export beside it
 ```
 
 The spawn prompts are meant to be copied verbatim with only the bracketed slots filled. Improvised spawn prompts are the largest source of run-to-run variance.
@@ -48,7 +49,7 @@ It is packaged as an agent skill with YAML frontmatter, so it loads directly in 
 
 ## Install
 
-The skill is one folder, `skills/agent-swarm/`, in the open SKILL.md format. Pick whichever route fits your tool.
+The skill is one folder, `skills/multi-agent-verification/`, in the open SKILL.md format. Pick whichever route fits your tool.
 
 **Any agent that supports skills (skills CLI):**
 
@@ -65,8 +66,8 @@ claude plugin install multi-agent-verification@multi-agent-verification
 
 **Manual copy:**
 
-- Claude Code: copy `skills/agent-swarm/` to `.claude/skills/agent-swarm/` in your project, or to `~/.claude/skills/agent-swarm/` for every project.
-- Codex, Cursor, Copilot and others: copy `skills/agent-swarm/` into the skills folder your tool reads. If your tool does not load skills, point it at `SKILL.md` as instructions.
+- Claude Code: copy `skills/multi-agent-verification/` to `.claude/skills/multi-agent-verification/` in your project, or to `~/.claude/skills/multi-agent-verification/` for every project.
+- Codex, Cursor, Copilot and others: copy `skills/multi-agent-verification/` into the skills folder your tool reads. If your tool does not load skills, point it at `SKILL.md` as instructions.
 
 Then ask your agent to run the job "as an agent swarm", or describe a large job and let the skill trigger on its own.
 
@@ -89,6 +90,8 @@ Name what done right means once, in a written standard. Route judgment to the ex
 ## Version
 
 1.0.0. See [CHANGELOG.md](CHANGELOG.md).
+
+This repository has no Python code and no Python version requirement. Where the worked example names Python 3.13.5, that is the interpreter that printed the saved source excerpts.
 
 <!-- Optional, leave commented out unless Clif decides otherwise:
 ## Related
