@@ -1,0 +1,14 @@
+{
+  "name": "multi-agent-verification",
+  "description": "Clif Lacata's agent skills",
+  "owner": {
+    "name": "Clif Lacata"
+  },
+  "plugins": [
+    {
+      "name": "multi-agent-verification",
+      "source": "./",
+      "description": "Run large work through a team of agents where the agent that does the work never certifies it. Boss, workers and independent checkers, with a written standard, a retry cap and a dispute path."
+    }
+  ]
+}

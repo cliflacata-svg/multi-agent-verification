@@ -1,5 +1,5 @@
 ---
-name: agent-swarm
+name: multi-agent-verification
 description: Use this skill whenever a task is too big or too high-stakes for a single agent pass and would be better run by a team of agents. Triggers include any request to "orchestrate agents", run a "multi-agent" or "swarm" or "team of agents" job, set up a "boss / workers / checkers" pattern, delegate a large multi-step build to agents, control cost by routing cheap models for execution and an expensive model for judgment, or produce work that must be verified end to end without a human reading every intermediate result. Also use PROACTIVELY when you notice a task has many dependent steps whose outputs must be trusted, when the worry is hallucinated or cheated results surviving to the final output, or when someone says "build me the whole X" and the honest answer is that one pass will not hold up. This is the recipe for staffing, checking, and shipping big work through an org chart of agents.
 ---
 

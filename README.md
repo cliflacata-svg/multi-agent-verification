@@ -34,14 +34,46 @@ If a check design would not catch all four, it has a hole.
 ## What is in here
 
 ```
-skills/agent-swarm/
+skills/multi-agent-verification/
   SKILL.md                 the runbook: roles, routing, six phases
   references/templates.md  ledger schema and verbatim spawn prompts
+examples/worked-example/   a complete run, start to finish, with real checker verdicts
+.claude-plugin/            Claude Code plugin and marketplace manifests
+.cursor-plugin/            Cursor plugin manifest
+assets/icon.svg            original icon, with a PNG export beside it
 ```
 
 The spawn prompts are meant to be copied verbatim with only the bracketed slots filled. Improvised spawn prompts are the largest source of run-to-run variance.
 
 It is packaged as an agent skill with YAML frontmatter, so it loads directly in harnesses that support that format. The method itself is harness-agnostic; nothing in it depends on a specific vendor. There is also a degraded mode for when no subagents are available at all, which preserves the one property that matters: a checking pass starts from the source, not from the working pass.
+
+## Install
+
+The skill is one folder, `skills/multi-agent-verification/`, in the open SKILL.md format. Pick whichever route fits your tool.
+
+**Any agent that supports skills (skills CLI):**
+
+```bash
+npx skills add cliflacata-svg/multi-agent-verification
+```
+
+**Claude Code, as a plugin:**
+
+```bash
+claude plugin marketplace add cliflacata-svg/multi-agent-verification
+claude plugin install multi-agent-verification@multi-agent-verification
+```
+
+**Manual copy:**
+
+- Claude Code: copy `skills/multi-agent-verification/` to `.claude/skills/multi-agent-verification/` in your project, or to `~/.claude/skills/multi-agent-verification/` for every project.
+- Codex, Cursor, Copilot and others: copy `skills/multi-agent-verification/` into the skills folder your tool reads. If your tool does not load skills, point it at `SKILL.md` as instructions.
+
+Then ask your agent to run the job "as an agent swarm", or describe a large job and let the skill trigger on its own.
+
+## Worked example
+
+`examples/worked-example/` is a full run you can read in five minutes: the written standard, the ledger, the spec, a FAIL verdict that caught two misquoted sources, the rework, the PASS, and a dispute where the checker caught a gap in the boss's own standard. Nothing in it was planted.
 
 ## Notes from actual runs
 
@@ -55,6 +87,18 @@ The templates carry a few findings that cost real time to discover:
 
 Name what done right means once, in a written standard. Route judgment to the expensive agent and execution to cheap ones. Attach an independent, re-executing check to every task, return specific located defects until it passes, cap retries and escalate, and let no agent, not even the boss or the checker, skip verification. Then the system, not any single model, is what catches the mistakes.
 
+## Version
+
+1.0.0. See [CHANGELOG.md](CHANGELOG.md).
+
+This repository has no Python code and no Python version requirement. Where the worked example names Python 3.13.5, that is the interpreter that printed the saved source excerpts.
+
+<!-- Optional, leave commented out unless Clif decides otherwise:
+## Related
+
+A ready-to-run kit built on this method is available separately.
+-->
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Product names mentioned here (Claude Code, Codex, Antigravity, Cursor, Copilot) belong to their owners. This project is not affiliated with them.
