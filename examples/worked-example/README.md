@@ -29,4 +29,6 @@ grep -F -c -- "the format is not formally defined by a stable specification" sou
 
 The full list is in the spec. Your Python version may print slightly different docstrings, which is why the sources are saved here. The rest of this repository does not run Python, and the skill does not require a Python version. 3.13.5 is only the interpreter that printed these excerpts.
 
-The sources are short excerpts printed by the Python interpreter, which is distributed under the Python Software Foundation License.
+The sources are short excerpts printed by the Python interpreter.
+
+Excerpts from Python documentation: Copyright (c) 2001-2024 Python Software Foundation; All Rights Reserved. Used under the Python Software Foundation License Version 2.
