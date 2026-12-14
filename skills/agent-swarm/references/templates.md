@@ -98,7 +98,7 @@ Rules:
 When finished, state only the deliverable path(s) you produced.
 ```
 
-## External worker invocation (Codex / Gemini CLIs)
+## External worker invocation (Codex / Antigravity CLIs)
 
 Workers route to external CLIs by default (see SKILL.md routing). Fill the worker or rework spawn prompt exactly as for an in-harness subagent, save it to `swarm/prompts/TASK-<id>-attempt-<n>.txt`, then invoke from the Bash tool in the project root:
 

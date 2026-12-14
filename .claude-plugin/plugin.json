@@ -1,0 +1,19 @@
+{
+  "name": "multi-agent-verification",
+  "displayName": "Multi-Agent Verification",
+  "version": "1.0.0",
+  "description": "Run large work through a team of agents where the agent that does the work never certifies it. Boss, workers and independent checkers, with a written standard, a retry cap and a dispute path.",
+  "author": {
+    "name": "Clif Lacata"
+  },
+  "homepage": "https://github.com/cliflacata-svg/multi-agent-verification",
+  "repository": "https://github.com/cliflacata-svg/multi-agent-verification",
+  "license": "MIT",
+  "keywords": [
+    "multi-agent",
+    "verification",
+    "orchestration",
+    "subagents",
+    "agent-skills"
+  ]
+}

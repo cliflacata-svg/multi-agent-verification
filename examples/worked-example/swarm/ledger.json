@@ -1,0 +1,30 @@
+{
+  "intent": "A one-page brief for a small engineering team on three Python design principles worth adopting in code review, backed by verbatim quotes from the interpreter's own bundled text. Non-negotiables: every quote verbatim and source-tagged, no claims beyond the sources, 350 words or fewer.",
+  "routing": {
+    "worker_default": "same session, separate worker pass",
+    "checker_default": "same session, separate checker pass that starts from the source files",
+    "boss": "same session"
+  },
+  "protected_inputs": [],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Code review brief",
+      "spec": "swarm/specs/TASK-T01.md",
+      "depends_on": [],
+      "status": "done",
+      "attempts": 2,
+      "worker_model": "degraded mode (one session)",
+      "last_verdict": "swarm/reports/TASK-T01/check-2.md"
+    }
+  ],
+  "disputes": [
+    {
+      "id": "D1",
+      "task": "T01",
+      "file": "swarm/disputes/D1.md",
+      "ruling": "checker",
+      "correction": "Added clause C8. The brief already met it, so no rework."
+    }
+  ]
+}
