@@ -83,6 +83,31 @@ The templates carry a few findings that cost real time to discover:
 - `codex exec` hangs indefinitely if stdin is left open. Close it with `</dev/null`.
 - The Antigravity CLI (`agy`) failed its audition as a worker: `-p` print mode is text-only and cannot write files even with permission flags relaxed (tested v0.50-era, July 2026). Re-audition before admitting it.
 
+## What I measured
+
+On Dec 15, 2026 I tested this with the Codex CLI on model gpt-6-luna. The task was the sales-totals function from the worked example. Each side ran 6 trials, 3 at the default reasoning effort and 3 at medium.
+
+One side got the task plus one line: "Have a separate agent verify the work." Codex spawned a separate checking agent in all 6 trials.
+
+The other side ran the full doer/checker process, with the runbook's worker, checker, and rework prompts, the spec, and the written standard. Worker notes were hidden from the checker. Retries were capped at 3.
+
+Both sides were scored on hidden tests neither side saw.
+
+| | One line | Full process |
+|---|---|---|
+| Fully correct | 2 of 6 | 3 of 6 |
+| Counted nan/inf as money | 4 of 6 | 3 of 6 |
+| Crashed on abc | 0 of 6 | 0 of 6 |
+| Tokens per trial | about 6K | about 11K |
+
+The gap in fully correct results, 2 of 6 against 3 of 6, is noise at this sample size. Both sides often counted nan and inf as money. When that bug was present, the full-process checker passed it every time (3 of 3). Neither side crashed on abc. The full process used about 1.9 times the tokens (about 11K versus about 6K per trial).
+
+A second check ran 5 trials that asked for a quote copied exactly, including curly quotes and an ellipsis. The one-line prompt got all 5 exact.
+
+On a current frontier model, a one-line request to use a separate verifier got about the same result as the full process on this small task, at about half the tokens. The structure may still help on long multi-task builds or as an audit trail, but that was not measured.
+
+Not tested: Claude Code, Cursor, or Copilot; long multi-task builds; long research sources; a worker actively trying to cheat.
+
 ## The one-line version
 
 Name what done right means once, in a written standard. Route judgment to the expensive agent and execution to cheap ones. Attach an independent, re-executing check to every task, return specific located defects until it passes, cap retries and escalate, and let no agent, not even the boss or the checker, skip verification. Then the system, not any single model, is what catches the mistakes.
