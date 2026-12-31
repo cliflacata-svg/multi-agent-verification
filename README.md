@@ -93,12 +93,6 @@ Name what done right means once, in a written standard. Route judgment to the ex
 
 This repository has no Python code and no Python version requirement. Where the worked example names Python 3.13.5, that is the interpreter that printed the saved source excerpts.
 
-<!-- Optional, leave commented out unless Clif decides otherwise:
-## Related
-
-A ready-to-run kit built on this method is available separately.
--->
-
 ## License
 
 MIT. See [LICENSE](LICENSE). Product names mentioned here (Claude Code, Codex, Antigravity, Cursor, Copilot) belong to their owners. This project is not affiliated with them.

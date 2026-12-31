@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (2026-12-14, prepared, not yet released)
+## 1.0.0 (2026-12-14)
 
 - Added install instructions: skills CLI, Claude Code plugin marketplace, and manual copy.
 - Added a complete worked example in examples/worked-example/.
